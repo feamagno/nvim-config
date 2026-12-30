@@ -28,6 +28,7 @@ return {
                     treesitter = true,
                 },
             })
+            ColorMyPencils("catppuccin")
         end,
     },
     {

@@ -28,12 +28,14 @@ vim.keymap.set("n", "=ap", "ma=ap'a")
 -- prints without coping what was deleted
 vim.keymap.set("x", "<leader>p", [["_dP]])
 
--- copies to "windows" clipboard
+-- copies to "system" clipboard
 vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
 vim.keymap.set("n", "<leader>Y", [["+Y]])
 
-vim.keymap.set({"n", "v" }, "<leader>d", "\"_d")
+-- deletes without copying what you deleted
+vim.keymap.set({"n", "x" }, "<leader>d", '"_d')
 
+-- makes Q do nothing
 vim.keymap.set("n", "Q", "<nop>")
 
 -- sessionizer section
