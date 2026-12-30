@@ -1,25 +1,34 @@
 -- Leader key
 vim.g.mapleader = ' ' -- Space as the leader key
 
-vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
+vim.keymap.set("n", "<leader>pv", vim.cmd.Ex) -- opens files
 
+-- saves
 vim.api.nvim_set_keymap('n', '<leader>w', ':w<CR>', { noremap = true, silent = true })
 
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
+-- on visual modes moves lines up and down
+vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv") 
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 
+-- joins the next line to the current
 vim.keymap.set("n", "J", "mzJ`z")
+
+-- makes C-d/u centralize 
 vim.keymap.set("n", "<C-d>", "<C-d>zz")
 vim.keymap.set("n", "<C-u>", "<C-u>zz")
+
+-- repeates last search and centralizes the screen to the line
 vim.keymap.set("n", "n", "nzzzv")
-vim.keymap.set("n", "N", "Nzzzv")
+vim.keymap.set("n", "N", "Nzzzv") -- opposite order
+
+-- applies correction to the whole paragraph
 vim.keymap.set("n", "=ap", "ma=ap'a")
 --vim.keymap.set("n", "<leader>zig", "<cmd>LspRestart<cr>")
 
--- greatest remap ever
+-- prints without coping what was deleted
 vim.keymap.set("x", "<leader>p", [["_dP]])
 
--- next greatest remap ever : asbjornHaland
+-- copies to "windows" clipboard
 vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
 vim.keymap.set("n", "<leader>Y", [["+Y]])
 
